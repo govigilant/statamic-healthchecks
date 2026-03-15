@@ -3,8 +3,9 @@ FROM php:8.5-cli AS build
 WORKDIR /srv
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git vim unzip libzip-dev nodejs npm \
-    && docker-php-ext-install zip pcntl \
+    && apt-get install -y --no-install-recommends git vim unzip libzip-dev libpng-dev libjpeg-dev libwebp-dev nodejs npm \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install zip pcntl gd \
     && pecl install redis \
     && docker-php-ext-enable redis \
     && rm -rf /var/lib/apt/lists/*
@@ -30,8 +31,9 @@ RUN mkdir /var/www/html/users
 COPY devenv/users/ /var/www/html/users/
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git vim unzip libzip-dev redis-server supervisor nodejs npm \
-    && docker-php-ext-install zip pcntl \
+    && apt-get install -y --no-install-recommends git vim unzip libzip-dev libpng-dev libjpeg-dev libwebp-dev redis-server supervisor nodejs npm \
+    && docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install zip pcntl gd \
     && pecl install redis \
     && docker-php-ext-enable redis \
     && rm -rf /var/lib/apt/lists/*
